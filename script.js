@@ -9,7 +9,6 @@ button.addEventListener("click", createPost);
 
 function createPost(){
     const data = fetchPosts();
-
     data.forEach(post => {
         const markup = 
     `<ul id="Post-${post.id}">
@@ -26,12 +25,13 @@ function createPost(){
 
 async function fetchPosts(){
     try {
+
+        let apibase = "https://jsonplaceholder.typicode.com/posts"
         if(amount != ""){
-            const response = await fetch('https://jsonplaceholder.typicode.com/posts'+"?_limit=" + amount);
-        } else { 
-            const response = await fetch('https://jsonplaceholder.typicode.com/posts')
+            apibase += "?_limit="+ amount;
         }
-        let json = response.json();
+        const response = await fetch('https://jsonplaceholder.typicode.com/posts');
+        let json = await response.json();
         console.log(json);
         return json;
     } catch (errora) {
