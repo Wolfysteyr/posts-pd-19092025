@@ -30,13 +30,14 @@ function createPost(){
 
 async function fetchPosts(){
     try {
-        
+        postdiv.innerHTML = "";
+        loading.innerHTML = "Loading...";
         let apibase = "https://jsonplaceholder.typicode.com/posts"
         if(amount != ""){
             console.log(amount != "");
             apibase += "?_limit="+ amount;
         }
-        const response = await fetch(apibase);
+        let response = await fetch(apibase);
         console.log(response);
         let json = await response.json();
         console.log(json);
@@ -44,19 +45,20 @@ async function fetchPosts(){
         json.forEach(post => {
             const markup = 
             `<ul id="Post-${post.id}">
+            <li>Post ID: ${post.id} </li>
             <li>Title: ${post.title} </li>
             <li>Body: ${post.body} </li>
             <li>User ID: ${post.userId}</li>
             </ul>
             <br>`
             ;
-            postdiv.append(markup);
+            postdiv.innerHTML += (markup);
         });
     } catch (errora) {
         console.error(errora);
         error.innerHTML = errora;
     } finally {
-        loading.innerHTML = "Loading...";
+        loading.innerHTML = ""
     }
 }
 
