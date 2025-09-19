@@ -61,4 +61,3 @@ async function fetchPosts(){
         loading.innerHTML = ""
     }
 }
-
