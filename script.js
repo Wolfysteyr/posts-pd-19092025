@@ -1,7 +1,7 @@
 let button = document.getElementById("getPosts");
 let loading = document.getElementById("loading");
 let error = document.getElementById("error");
-let amount = document.getElementById("amount").value;
+let amount = document.getElementById("amount");
 
 let postdiv = document.getElementById("posts");
 
@@ -33,9 +33,9 @@ async function fetchPosts(){
         postdiv.innerHTML = "";
         loading.innerHTML = "Loading...";
         let apibase = "https://jsonplaceholder.typicode.com/posts"
-        if(amount != ""){
-            console.log(amount != "");
-            apibase += "?_limit="+ amount;
+        if(amount.value != ""){
+            console.log(amount.value);
+            apibase += "?_limit="+ amount.value;
         }
         let response = await fetch(apibase);
         console.log(response);
